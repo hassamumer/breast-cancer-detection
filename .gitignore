@@ -1,0 +1,28 @@
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Local runtime/cache artifacts
+.mplconfig/
+*.log
+
+# Project artifacts and data
+artifacts/
+data/raw/
+data/prepared/
+data/metadata/*.csv
+
+# Notebook checkpoints
+.ipynb_checkpoints/

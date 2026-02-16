@@ -1,0 +1,63 @@
+project:
+  name: breast-cancer-idc-classification
+  seed: 42
+
+paths:
+  raw_data_dir: data/raw
+  prepared_data_dir: data/prepared
+  metadata_csv: data/metadata/prepared_metadata.csv
+  splits_csv: data/metadata/splits.csv
+  artifacts_dir: artifacts
+  logs_dir: artifacts/logs
+  checkpoints_dir: artifacts/checkpoints
+  figures_dir: artifacts/figures
+  reports_dir: artifacts/reports
+
+data:
+  image_size: 96
+  num_workers: 2
+  pin_memory: false
+  normalize_mean: [0.485, 0.456, 0.406]
+  normalize_std: [0.229, 0.224, 0.225]
+  optional_color_normalization: false
+  supported_extensions: [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"]
+  sanity_check_fail_fast: false
+
+split:
+  train_size: 0.70
+  val_size: 0.15
+  test_size: 0.15
+  stratify: true
+
+imbalance:
+  strategy: weighted_loss  # options: none, weighted_loss, weighted_sampler
+
+baseline:
+  epochs: 20
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stopping_patience: 5
+
+transfer:
+  backbone: resnet18  # options: resnet18, mobilenet_v2
+  pretrained: true
+  epochs: 12
+  batch_size: 64
+  head_learning_rate: 0.001
+  fine_tune_learning_rate: 0.0001
+  weight_decay: 0.0001
+  unfreeze_epoch: 3
+  early_stopping_patience: 4
+
+evaluation:
+  threshold: 0.5
+  model_type: transfer  # options: baseline, transfer
+  checkpoint_path: artifacts/checkpoints/transfer_best.pt
+  batch_size: 128
+
+inference:
+  model_type: transfer  # options: baseline, transfer
+  model_path: artifacts/checkpoints/transfer_best.pt
+  device: cpu
+  threshold: 0.5
